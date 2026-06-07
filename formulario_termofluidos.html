@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulário Termofluidos</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #111827;
+    --bg3: #1a2235;
+    --border: #2a3a55;
+    --accent1: #00d4ff;
+    --accent2: #ff6b35;
+    --accent3: #7cfc00;
+    --accent4: #c084fc;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --formula-bg: #0d1f2d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.6;
+    padding: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  header {
+    border-bottom: 2px solid var(--accent1);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  header .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent1);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  header p {
+    color: var(--text2);
+    font-size: 0.95rem;
+  }
+
+  /* NAV TABS */
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover { border-color: var(--accent1); color: var(--accent1); }
+  .tab-btn.active { background: var(--accent1); color: #0a0e1a; border-color: var(--accent1); font-weight: 600; }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent1);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+  }
+
+  .card.blue::before { background: var(--accent1); }
+  .card.orange::before { background: var(--accent2); }
+  .card.green::before { background: var(--accent3); }
+  .card.purple::before { background: var(--accent4); }
+
+  .card h3 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    color: #fff;
+  }
+
+  .card.blue h3 { color: var(--accent1); }
+  .card.orange h3 { color: var(--accent2); }
+  .card.green h3 { color: var(--accent3); }
+  .card.purple h3 { color: var(--accent4); }
+
+  /* FORMULA BOX */
+  .formula {
+    background: var(--formula-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.7rem 1rem;
+    margin: 0.6rem 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.88rem;
+    color: #fff;
+    line-height: 1.8;
+  }
+
+  .formula .eq {
+    color: var(--accent1);
+    font-weight: 600;
+  }
+
+  .formula .var { color: #fbbf24; }
+  .formula .note { color: var(--text2); font-size: 0.78rem; display: block; margin-top: 0.3rem; }
+
+  /* WHEN BOX */
+  .when {
+    background: #0f1e10;
+    border-left: 3px solid var(--accent3);
+    border-radius: 0 4px 4px 0;
+    padding: 0.6rem 0.9rem;
+    margin-top: 0.8rem;
+    font-size: 0.82rem;
+    color: #86efac;
+  }
+
+  .when strong { color: var(--accent3); display: block; margin-bottom: 0.2rem; font-size: 0.75rem; letter-spacing: 0.1em; }
+
+  /* WARNING BOX */
+  .warn {
+    background: #1f1005;
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 4px 4px 0;
+    padding: 0.6rem 0.9rem;
+    margin-top: 0.8rem;
+    font-size: 0.82rem;
+    color: #fdba74;
+  }
+
+  .warn strong { color: var(--accent2); display: block; margin-bottom: 0.2rem; font-size: 0.75rem; letter-spacing: 0.1em; }
+
+  /* GUIDE STEPS */
+  .guide {
+    counter-reset: step;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .step {
+    display: flex;
+    gap: 1rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    counter-increment: step;
+    min-width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  .step-num.blue { background: var(--accent1); color: #0a0e1a; }
+  .step-num.orange { background: var(--accent2); color: #fff; }
+  .step-num.purple { background: var(--accent4); color: #0a0e1a; }
+
+  .step-body h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+
+  .step-body p, .step-body li {
+    font-size: 0.84rem;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  .step-body ul { padding-left: 1.2rem; }
+  .step-body li { margin-bottom: 0.2rem; }
+
+  .step-body .mini-formula {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent1);
+    background: var(--formula-bg);
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    margin-top: 0.4rem;
+    display: inline-block;
+  }
+
+  /* DATA TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    margin-top: 0.5rem;
+  }
+
+  th {
+    background: var(--bg3);
+    color: var(--accent1);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg3); color: var(--text); }
+
+  td:first-child { color: #fbbf24; }
+
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .badge-blue { background: rgba(0,212,255,0.15); color: var(--accent1); }
+  .badge-orange { background: rgba(255,107,53,0.15); color: var(--accent2); }
+  .badge-green { background: rgba(124,252,0,0.15); color: var(--accent3); }
+
+  /* FULL WIDTH CARD */
+  .card-full {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-full h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.8rem;
+  }
+
+  p.desc { font-size: 0.84rem; color: var(--text2); margin-bottom: 0.6rem; }
+
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="tag">Termofluidos · MIEGI / LEGI · Nova SBE</span>
+  <h1>Formulário Completo</h1>
+  <p>Bombas centrífugas · Tubo de Venturi · Tubo de Pitot · Escoamento em condutas</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('bombas')">⚙ Bombas</button>
+  <button class="tab-btn" onclick="showTab('venturi')">🔬 Venturi</button>
+  <button class="tab-btn" onclick="showTab('pitot')">💨 Pitot</button>
+  <button class="tab-btn" onclick="showTab('condutas')">📐 Condutas & Perdas</button>
+  <button class="tab-btn" onclick="showTab('dados')">📋 Dados & Constantes</button>
+</div>
+
+<!-- ═══════════════════════════════════════════ BOMBAS ═══ -->
+<div id="tab-bombas" class="tab-content active">
+
+  <div class="section">
+    <div class="section-title">Guia de Resolução — Problemas de Bombas</div>
+    <div class="guide">
+
+      <div class="step">
+        <div class="step-num blue">1</div>
+        <div class="step-body">
+          <h4>Definir os pontos O e M e identificar dados</h4>
+          <ul>
+            <li><strong>O</strong> = superfície do reservatório de origem (onde aspira)</li>
+            <li><strong>M</strong> = superfície do reservatório de destino (onde descarrega)</li>
+            <li>Anotar: cotas z_O e z_M, pressões P_O e P_M, coeficientes K_asp e K_comp</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num blue">2</div>
+        <div class="step-body">
+          <h4>Calcular o fator de atrito f (Moody)</h4>
+          <ul>
+            <li>Calcular rugosidade relativa: ε/D</li>
+            <li><strong>Assume escoamento completamente rugoso</strong> → ler f diretamente no Moody com só ε/D (zona direita do gráfico, linhas horizontais)</li>
+            <li>Justificação: evita iteração; valida depois na alínea de verificação</li>
+          </ul>
+          <span class="mini-formula">ε/D = rugosidade / diâmetro → f pelo Moody</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num blue">3</div>
+        <div class="step-body">
+          <h4>Calcular os coeficientes K (perdas de carga)</h4>
+          <ul>
+            <li>K_loc: perdas localizadas (válvulas, curvas, filtros, cotovelos)</li>
+            <li>K_dis: perdas distribuídas (comprimento de tubo)</li>
+            <li>K_total = K_loc + K_dis (para toda a instalação)</li>
+            <li>K_asp = só o troço de aspiração (para cavitação e P_max)</li>
+          </ul>
+          <span class="mini-formula">K_loc = 8ξ / (gπ²D⁴) · · · K_dis = 32fL / (gπ²D⁵)</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num blue">4</div>
+        <div class="step-body">
+          <h4>Obter a curva da instalação</h4>
+          <ul>
+            <li>Bernoulli entre O e M com a bomba: H_B = Δz_ef + K·Q²</li>
+            <li>Δz_ef inclui desníveis geométricos E pressões nos reservatórios convertidas em metros</li>
+          </ul>
+          <span class="mini-formula">H_inst(Q) = Δz_ef + K_total · Q²</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num blue">5</div>
+        <div class="step-body">
+          <h4>Ponto de funcionamento</h4>
+          <ul>
+            <li>Intersetar graficamente H_inst(Q) com a curva H(Q) da bomba (do anexo)</li>
+            <li>Ler Q, H_B e η nesse ponto</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num blue">6</div>
+        <div class="step-body">
+          <h4>Calcular potência e custo</h4>
+          <span class="mini-formula">Ẇ_B = ρgH_B·Q / η_bomba</span>
+          <span class="mini-formula">Ẇ_el = Ẇ_B / η_motor</span>
+          <span class="mini-formula">Custo/m³ = (Ẇ_el × preço_kWh) / Q</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num blue">7</div>
+        <div class="step-body">
+          <h4>Verificar cavitação</h4>
+          <ul>
+            <li>Calcular H_s (NPSH disponível da instalação)</li>
+            <li>Ler H_si (NPSH requerido pela bomba) no gráfico do anexo</li>
+            <li>Condição de segurança: <strong>H_s > H_si</strong></li>
+          </ul>
+          <span class="mini-formula">H_s = P_O/(ρg) - P_v/(ρg) - (Z_M - Z_O) - K_asp·Q²</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num blue">8</div>
+        <div class="step-body">
+          <h4>Verificar pressão máxima</h4>
+          <ul>
+            <li>Ocorre <strong>logo após a bomba</strong> (saída da bomba / início da compressão)</li>
+            <li>Bernoulli do reservatório de chegada para trás até à saída da bomba</li>
+          </ul>
+          <span class="mini-formula">P_max/(ρg) = P_M/(ρg) + Δz_comp + K_comp·Q²</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-title">Fórmulas — Bombas</div>
+    <div class="card-grid">
+
+      <div class="card blue">
+        <h3>Bernoulli Generalizado (com bomba)</h3>
+        <div class="formula">
+          <span class="eq">H_B = (P_M - P_O)/(ρg) + (z_M - z_O) + K·Q²</span>
+          <span class="note">Aplica entre superfícies O e M (V≈0 em ambas)</span>
+          <span class="note">H_B = altura manométrica da bomba [m]</span>
+        </div>
+        <div class="when">
+          <strong>QUANDO USAR</strong>
+          Para obter a curva da instalação e encontrar o ponto de funcionamento.
+        </div>
+      </div>
+
+      <div class="card blue">
+        <h3>Curva da Instalação</h3>
+        <div class="formula">
+          <span class="eq">H_inst(Q) = Δz_ef + K_total · Q²</span>
+          <span class="note">Δz_ef = (z_M - z_O) + (P_M - P_O)/(ρg)</span>
+          <span class="note">K_total = K_asp + K_comp [m⁻⁵s²]</span>
+        </div>
+        <div class="warn">
+          <strong>ATENÇÃO</strong>
+          Se o reservatório de destino estiver pressurizado, a pressão em m.c.a. soma-se ao desnível geométrico!
+        </div>
+      </div>
+
+      <div class="card blue">
+        <h3>Potência Mecânica da Bomba</h3>
+        <div class="formula">
+          <span class="eq">Ẇ_B = ρ · g · H_B · Q / η_bomba</span>
+          <span class="note">ρ = 1000 kg/m³ (água), g = 9,81 m/s²</span>
+          <span class="note">η_bomba = rendimento lido no gráfico do anexo</span>
+        </div>
+      </div>
+
+      <div class="card blue">
+        <h3>Potência Elétrica e Custo</h3>
+        <div class="formula">
+          <span class="eq">Ẇ_el = Ẇ_B / η_motor</span>
+          <span class="eq">Custo [€/m³] = Ẇ_el [kW] × preço [€/kWh] / Q [m³/h]</span>
+          <span class="note">Q em m³/h para ter custo por m³ diretamente</span>
+        </div>
+      </div>
+
+      <div class="card orange">
+        <h3>NPSH Disponível (H_s)</h3>
+        <div class="formula">
+          <span class="eq">H_s = P_O/(ρg) - P_v/(ρg) - (Z_M - Z_O) - ΔH_OM</span>
+          <span class="note">Z_M = cota da bomba; Z_O = cota superfície do canal</span>
+          <span class="note">ΔH_OM = K_asp · Q² (perdas na aspiração)</span>
+          <span class="note">P_v (água 20°C) = 2340 Pa → P_v/(ρg) ≈ 0,24 m</span>
+        </div>
+        <div class="warn">
+          <strong>CONDIÇÃO ANTI-CAVITAÇÃO</strong>
+          H_s &gt; H_si (H_si lido no gráfico da bomba)
+        </div>
+      </div>
+
+      <div class="card orange">
+        <h3>Pressão Máxima na Conduta</h3>
+        <div class="formula">
+          <span class="eq">P_max/(ρg) = P_M/(ρg) + Δz_comp + K_comp·Q²</span>
+          <span class="note">Secção de P_max: logo após a saída da bomba</span>
+          <span class="note">Δz_comp = z_M - z_bomba (desnível na compressão)</span>
+        </div>
+        <div class="warn">
+          <strong>VERIFICAÇÃO</strong>
+          P_max [Pa] = P_max [m.c.a.] × ρg → converter para kgf/cm²
+          1 kgf/cm² = 98 066 Pa ≈ 10 m.c.a.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-title">Perguntas Conceptuais Frequentes — Bombas</div>
+    <div class="card-grid">
+
+      <div class="card purple">
+        <h3>Filtro entupido → efeito no manómetro e cavitação</h3>
+        <p class="desc">Se o filtro entupa, K_asp aumenta → perdas na aspiração aumentam → a pressão a montante da bomba <strong>diminui</strong> → manómetro lê valor mais baixo (negativo/mais vácuo).</p>
+        <div class="warn">
+          <strong>CONSEQUÊNCIA</strong>
+          H_s diminui → maior perigo de cavitação!
+        </div>
+      </div>
+
+      <div class="card purple">
+        <h3>Verificação hipótese escoamento rugoso</h3>
+        <p class="desc">Depois de encontrar Q, calcular Re e verificar no Moody se o ponto cai na zona completamente rugosa. Se f obtido ≈ f assumido (diferença &lt;~10%), a hipótese é válida.</p>
+        <div class="formula">
+          <span class="eq">Re = ρVD/μ = VD/ν</span>
+          <span class="eq">V = Q / (π/4 · D²)</span>
+        </div>
+      </div>
+
+      <div class="card purple">
+        <h3>Rendimento máximo vs ponto de funcionamento</h3>
+        <p class="desc">Fechando a válvula parcialmente, aumenta K_total → a curva da instalação sobe → o ponto de funcionamento desloca-se para menor Q. Usa-se isto para forçar a bomba a trabalhar no η_máximo.</p>
+        <div class="when">
+          <strong>NOTA</strong>
+          O custo/m³ pode ser semelhante mas a bomba trabalha mais eficientemente (menos desgaste).
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════ VENTURI ═══ -->
+<div id="tab-venturi" class="tab-content">
+
+  <div class="section">
+    <div class="section-title">Guia de Resolução — Tubo de Venturi</div>
+    <div class="guide">
+
+      <div class="step">
+        <div class="step-num orange">1</div>
+        <div class="step-body">
+          <h4>Identificar os dois pontos do Venturi</h4>
+          <ul>
+            <li>Ponto 1: secção larga (diâmetro D)</li>
+            <li>Ponto 2: secção contraída / garganta (diâmetro d)</li>
+            <li>Ler D, d, e o desnível do manómetro Δh e o fluido manométrico</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num orange">2</div>
+        <div class="step-body">
+          <h4>Hipóteses a declarar sempre</h4>
+          <ul>
+            <li>Escoamento incompressível, permanente, invíscido (sem perdas no Venturi)</li>
+            <li>Conduta horizontal (ou considerar desníveis se não for)</li>
+            <li>Linha de corrente no eixo da conduta</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num orange">3</div>
+        <div class="step-body">
+          <h4>Ler a diferença de pressão no manómetro</h4>
+          <ul>
+            <li>"Caminhar" pelo manómetro de um lado ao outro</li>
+            <li>P1 - P2 = (ρ_man - ρ_fluido) × g × Δh</li>
+          </ul>
+          <span class="mini-formula">P1 - P2 = (ρ_Hg - ρ_água) × g × Δh</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num orange">4</div>
+        <div class="step-body">
+          <h4>Aplicar Bernoulli + Continuidade</h4>
+          <ul>
+            <li>Bernoulli entre 1 e 2 (conduta horizontal: z1 = z2)</li>
+            <li>Continuidade: V1·A1 = V2·A2 → V1 = V2·(d/D)²</li>
+            <li>Substituir e isolar V2</li>
+          </ul>
+          <span class="mini-formula">V2 = √[ 2(P1-P2)/ρ / (1 - (d/D)⁴) ]</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num orange">5</div>
+        <div class="step-body">
+          <h4>Calcular o caudal</h4>
+          <span class="mini-formula">Q = V2 × A2 = V2 × π/4 × d²</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-title">Fórmulas — Venturi</div>
+    <div class="card-grid">
+
+      <div class="card orange">
+        <h3>Diferença de Pressão (manómetro em U)</h3>
+        <div class="formula">
+          <span class="eq">P1 - P2 = (ρ_man - ρ_fluido) × g × Δh</span>
+          <span class="note">ρ_man = densidade do fluido manométrico</span>
+          <span class="note">Δh = desnível entre as duas colunas do manómetro</span>
+          <span class="note">Hg: ρ = 13 600 kg/m³ (d=13,6 × ρ_água)</span>
+        </div>
+        <div class="when">
+          <strong>PORQUÊ ESTA FÓRMULA</strong>
+          Ao "caminhar" pelo manómetro, a coluna de fluido manométrico empurra e a coluna do fluido da conduta "contraria" — só a diferença de densidades conta.
+        </div>
+      </div>
+
+      <div class="card orange">
+        <h3>Velocidade na Garganta</h3>
+        <div class="formula">
+          <span class="eq">V2 = √[ 2ΔP/ρ / (1 - (A2/A1)²) ]</span>
+          <span class="eq">  = √[ 2ΔP/ρ / (1 - (d/D)⁴) ]</span>
+          <span class="note">ΔP = P1 - P2 calculado acima</span>
+          <span class="note">(d/D)⁴ porque A ∝ D² → (A2/A1)² = (d/D)⁴</span>
+        </div>
+      </div>
+
+      <div class="card orange">
+        <h3>Continuidade</h3>
+        <div class="formula">
+          <span class="eq">Q = V1·A1 = V2·A2</span>
+          <span class="eq">V1 = V2 · (d/D)²</span>
+          <span class="note">A = π/4 · D²</span>
+        </div>
+        <div class="when">
+          <strong>QUANDO USAR</strong>
+          Para relacionar V1 e V2 antes de aplicar Bernoulli.
+        </div>
+      </div>
+
+      <div class="card orange">
+        <h3>Bernoulli (conduta horizontal, sem perdas)</h3>
+        <div class="formula">
+          <span class="eq">P1 + ½ρV1² = P2 + ½ρV2²</span>
+          <span class="eq">→ ½ρ(V2² - V1²) = P1 - P2</span>
+          <span class="note">Hipóteses: incompressível, invíscido, permanente, horizontal</span>
+        </div>
+      </div>
+
+      <div class="card green">
+        <h3>Coeficiente de perda de carga ξ (alínea b)</h3>
+        <div class="formula">
+          <span class="eq">H_perdas_total = ΔP_ef/(ρg)</span>
+          <span class="eq">H_perdas_total = H_dis + Σ(ξ_i · V²/2g)</span>
+          <span class="eq">→ ξ_valvula = (H_total - H_dis - H_outros_loc) / (V²/2g)</span>
+          <span class="note">Aplica Bernoulli com perdas entre reservatório e saída</span>
+        </div>
+        <div class="warn">
+          <strong>METODOLOGIA</strong>
+          1) Bernoulli para obter H_perdas_total<br>
+          2) Calcular todas as perdas conhecidas<br>
+          3) O que sobra é o ξ da válvula
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════ PITOT ═══ -->
+<div id="tab-pitot" class="tab-content">
+
+  <div class="section">
+    <div class="section-title">Guia de Resolução — Tubo de Pitot</div>
+    <div class="guide">
+
+      <div class="step">
+        <div class="step-num purple">1</div>
+        <div class="step-body">
+          <h4>Identificar os manómetros e o que medem</h4>
+          <ul>
+            <li><strong>Manómetro inclinado (desnível L)</strong>: ligado à tomada de pressão estática → mede P_estática</li>
+            <li><strong>Manómetro em U (desnível h)</strong>: ligado à ponta do Pitot → mede P_estagnação</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num purple">2</div>
+        <div class="step-body">
+          <h4>Calcular P_estática (alínea a)</h4>
+          <ul>
+            <li>"Caminhar" do lado aberto do manómetro (P_atm) até ao ponto A</li>
+            <li>Num manómetro inclinado, a altura vertical é L·sinα</li>
+          </ul>
+          <span class="mini-formula">P_A = P_atm + ρ_água · g · L · sinα</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num purple">3</div>
+        <div class="step-body">
+          <h4>Calcular P_estagnação</h4>
+          <ul>
+            <li>"Caminhar" pelo manómetro em U</li>
+          </ul>
+          <span class="mini-formula">P_2 = P_atm + ρ_água · g · h</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num purple">4</div>
+        <div class="step-body">
+          <h4>Aplicar Bernoulli para obter V (alínea b)</h4>
+          <ul>
+            <li>Linha de corrente: ponto longe a montante (V=V_1) → ponta do Pitot (V=0, estagnação)</li>
+            <li>Hipóteses: incompressível, invíscido, permanente, conduta horizontal</li>
+          </ul>
+          <span class="mini-formula">½ρ_ar·V1² = P_2 - P_1 = ρ_água·g·(h - L·sinα)</span>
+          <span class="mini-formula">V1 = √[ 2ρ_água·g·(h - L·sinα) / ρ_ar ]</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num purple">5</div>
+        <div class="step-body">
+          <h4>Pitot fora do eixo (alínea c)</h4>
+          <ul>
+            <li>P_estática é uniforme na secção → L <strong>não muda</strong></li>
+            <li>V diminui fora do eixo → P_estagnação diminui → h <strong>diminui</strong></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-title">Fórmulas — Pitot</div>
+    <div class="card-grid">
+
+      <div class="card purple">
+        <h3>Pressão Estática (manómetro inclinado)</h3>
+        <div class="formula">
+          <span class="eq">P_A = P_atm + ρ_água · g · L · sinα</span>
+          <span class="note">L = desnível ao longo do tubo inclinado</span>
+          <span class="note">L·sinα = altura vertical equivalente</span>
+          <span class="note">É pressão RELATIVA (referência = P_atm)</span>
+        </div>
+        <div class="when">
+          <strong>PORQUÊ RELATIVA</strong>
+          O outro lado do manómetro está aberto à atmosfera → a referência é P_atm, não o zero absoluto.
+        </div>
+      </div>
+
+      <div class="card purple">
+        <h3>Pressão de Estagnação (manómetro em U)</h3>
+        <div class="formula">
+          <span class="eq">P_estag = P_atm + ρ_água · g · h</span>
+          <span class="note">h = desnível vertical das colunas de água no manómetro U</span>
+          <span class="note">Fluido manométrico = água → ρ_man = ρ_água</span>
+        </div>
+      </div>
+
+      <div class="card purple">
+        <h3>Velocidade no Eixo (Bernoulli)</h3>
+        <div class="formula">
+          <span class="eq">P_1 + ½ρ_ar·V1² = P_2 + 0</span>
+          <span class="eq">V1 = √[ 2(P_2 - P_1) / ρ_ar ]</span>
+          <span class="eq">   = √[ 2ρ_água·g·(h - L·sinα) / ρ_ar ]</span>
+          <span class="note">P_2 - P_1 = ρ_água·g·h - ρ_água·g·L·sinα</span>
+          <span class="note">Nota: ρ_água/ρ_ar ≈ 833 → pequenos Δh dão V grandes!</span>
+        </div>
+        <div class="when">
+          <strong>LINHA DE CORRENTE</strong>
+          Do escoamento livre (ponto 1, longe a montante) até à ponta do Pitot (ponto 2, V=0).
+        </div>
+      </div>
+
+      <div class="card purple">
+        <h3>Efeito da posição do Pitot</h3>
+        <div class="formula">
+          <span class="eq">No eixo: V = V_max → h = máximo</span>
+          <span class="eq">Fora do eixo: V &lt; V_max → h diminui</span>
+          <span class="eq">P_estática: uniforme em r → L não muda</span>
+          <span class="note">Perfil de velocidades: máx no eixo, zero na parede</span>
+        </div>
+        <div class="warn">
+          <strong>RESUMO ALÍNEA C</strong>
+          Só o manómetro em U (h) se altera. O manómetro inclinado (L) mantém-se igual.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════ CONDUTAS ═══ -->
+<div id="tab-condutas" class="tab-content">
+
+  <div class="section">
+    <div class="section-title">Perdas de Carga</div>
+    <div class="card-grid">
+
+      <div class="card blue">
+        <h3>Perdas Localizadas (K_loc)</h3>
+        <div class="formula">
+          <span class="eq">H_loc = ξ · V²/(2g) = K_loc · Q²</span>
+          <span class="eq">K_loc = 8ξ / (g · π² · D⁴)</span>
+          <span class="note">ξ = coeficiente tabelado (dado no enunciado)</span>
+          <span class="note">Soma todos os ξ do troço antes de aplicar a fórmula</span>
+        </div>
+        <div class="when">
+          <strong>ACESSÓRIOS TÍPICOS</strong>
+          Válvula globo: ξ≈5–10 · Cotovelo 90°: ξ≈0,6–0,9 · Filtro+válvula pé: ξ≈5 · Entrada: ξ≈0,5–1
+        </div>
+      </div>
+
+      <div class="card blue">
+        <h3>Perdas Distribuídas (K_dis)</h3>
+        <div class="formula">
+          <span class="eq">H_dis = f·(L/D)·V²/(2g) = K_dis · Q²</span>
+          <span class="eq">K_dis = 32fL / (g · π² · D⁵)</span>
+          <span class="note">f = fator de atrito de Darcy-Weisbach (do Moody)</span>
+          <span class="note">L = comprimento total do troço [m]</span>
+        </div>
+      </div>
+
+      <div class="card green">
+        <h3>Fator de Atrito f — Moody</h3>
+        <div class="formula">
+          <span class="eq">Rugosidade relativa: ε/D</span>
+          <span class="eq">Re = ρVD/μ = VD/ν</span>
+          <span class="note">Zona completamente rugosa: f = f(ε/D) apenas</span>
+          <span class="note">Zona transição: f = f(Re, ε/D) — necessita iteração</span>
+          <span class="note">Laminar (Re &lt; 2300): f = 16/Re (Moody Fanning)</span>
+        </div>
+        <div class="warn">
+          <strong>ESTRATÉGIA PADRÃO</strong>
+          Assumir rugosidade completa → calcular Q → verificar Re → confirmar que f ≈ f_assumido
+        </div>
+      </div>
+
+      <div class="card green">
+        <h3>Bernoulli com Perdas (geral)</h3>
+        <div class="formula">
+          <span class="eq">P1/(ρg) + V1²/(2g) + z1 + H_B</span>
+          <span class="eq">  = P2/(ρg) + V2²/(2g) + z2 + H_perdas</span>
+          <span class="note">H_B = altura fornecida pela bomba (positivo)</span>
+          <span class="note">H_perdas = K·Q² (sempre positivo, sempre do lado de saída)</span>
+        </div>
+        <div class="when">
+          <strong>QUANDO V ≈ 0</strong>
+          Em superfícies de reservatórios grandes: V1 ≈ 0, V2 ≈ 0 → termos cinéticos desaparecem
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-title">Velocidade e Caudal</div>
+    <div class="card-grid">
+
+      <div class="card blue">
+        <h3>Velocidade média na conduta</h3>
+        <div class="formula">
+          <span class="eq">V = Q / A = Q / (π/4 · D²) = 4Q / (πD²)</span>
+          <span class="note">Q em m³/s, D em m → V em m/s</span>
+          <span class="note">Para converter: Q [m³/h] / 3600 = Q [m³/s]</span>
+        </div>
+      </div>
+
+      <div class="card blue">
+        <h3>Número de Reynolds</h3>
+        <div class="formula">
+          <span class="eq">Re = ρVD/μ = VD/ν</span>
+          <span class="note">ν = μ/ρ = viscosidade cinemática [m²/s]</span>
+          <span class="note">Água 20°C: ν = 10⁻⁶ m²/s (μ=10⁻³ Pa·s, ρ=1000 kg/m³)</span>
+          <span class="note">Re &lt; 2300: laminar · Re &gt; 4000: turbulento</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════ DADOS ═══ -->
+<div id="tab-dados" class="tab-content">
+
+  <div class="section">
+    <div class="section-title">Propriedades dos Fluidos</div>
+    <div class="card-full">
+      <table>
+        <tr><th>Fluido</th><th>ρ (kg/m³)</th><th>μ (Pa·s)</th><th>ν (m²/s)</th><th>Notas</th></tr>
+        <tr><td>Água 20°C</td><td>1000</td><td>10⁻³</td><td>10⁻⁶</td><td>p_v = 2340 Pa; σ = 0,073 N/m</td></tr>
+        <tr><td>Ar 20°C</td><td>1,2</td><td>1,814×10⁻⁵</td><td>1,51×10⁻⁵</td><td>P_atm = 1,013×10⁵ Pa</td></tr>
+        <tr><td>Mercúrio</td><td>13 600</td><td>—</td><td>—</td><td>d = 13,6 relativo à água</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Conversões Úteis</div>
+    <div class="card-full">
+      <table>
+        <tr><th>De</th><th>Para</th><th>Fator</th></tr>
+        <tr><td>kgf/cm²</td><td>Pa</td><td>× 98 066</td></tr>
+        <tr><td>kgf/cm²</td><td>m.c.a.</td><td>× 10 (aprox.)</td></tr>
+        <tr><td>m.c.a.</td><td>Pa</td><td>× ρg = × 9810</td></tr>
+        <tr><td>m³/h</td><td>m³/s</td><td>÷ 3600</td></tr>
+        <tr><td>l/s</td><td>m³/s</td><td>÷ 1000</td></tr>
+        <tr><td>bar</td><td>Pa</td><td>× 10⁵</td></tr>
+        <tr><td>P_atm</td><td>m.c.a.</td><td>≈ 10,3 m</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Resumo de Todas as Fórmulas — Referência Rápida</div>
+    <div class="card-full">
+      <table>
+        <tr><th>Fórmula</th><th>Expressão</th><th>Contexto</th></tr>
+        <tr><td>K_loc</td><td>8ξ / (gπ²D⁴)</td><td><span class="badge badge-blue">Bombas</span> <span class="badge badge-orange">Venturi</span></td></tr>
+        <tr><td>K_dis</td><td>32fL / (gπ²D⁵)</td><td><span class="badge badge-blue">Bombas</span> <span class="badge badge-orange">Venturi</span></td></tr>
+        <tr><td>H_inst</td><td>Δz_ef + K·Q²</td><td><span class="badge badge-blue">Bombas</span></td></tr>
+        <tr><td>Ẇ_B</td><td>ρgH_B·Q / η</td><td><span class="badge badge-blue">Bombas</span></td></tr>
+        <tr><td>H_s (NPSH)</td><td>P_O/(ρg) - P_v/(ρg) - ΔZ - K_asp·Q²</td><td><span class="badge badge-blue">Bombas</span></td></tr>
+        <tr><td>ΔP Venturi</td><td>(ρ_man - ρ_fluido)·g·Δh</td><td><span class="badge badge-orange">Venturi</span></td></tr>
+        <tr><td>V2 Venturi</td><td>√[2ΔP/ρ / (1-(d/D)⁴)]</td><td><span class="badge badge-orange">Venturi</span></td></tr>
+        <tr><td>P_estática Pitot</td><td>P_atm + ρ_água·g·L·sinα</td><td><span class="badge badge-green">Pitot</span></td></tr>
+        <tr><td>V Pitot</td><td>√[2ρ_água·g·(h-L·sinα) / ρ_ar]</td><td><span class="badge badge-green">Pitot</span></td></tr>
+        <tr><td>Re</td><td>ρVD/μ = VD/ν</td><td><span class="badge badge-blue">Bombas</span> <span class="badge badge-orange">Venturi</span></td></tr>
+        <tr><td>Continuidade</td><td>Q = V·A = V·πD²/4</td><td><span class="badge badge-blue">Bombas</span> <span class="badge badge-orange">Venturi</span> <span class="badge badge-green">Pitot</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
